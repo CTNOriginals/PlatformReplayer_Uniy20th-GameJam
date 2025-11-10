@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace CTNOriginals.PlatformReplayer.Utilities {
 	public class Singleton<T> : MonoBehaviour where T : Component {
-		private static T instance;
+		#pragma warning disable UDR0001
+		private static T instance = null;
 		public static T Instance {
 			get {
 				if (instance == null) {
@@ -45,9 +46,9 @@ namespace CTNOriginals.PlatformReplayer.Utilities {
 			GameObject obj = new GameObject(typeof(T).Name);
 			T newInstance = obj.AddComponent<T>();
 
-			if (!Application.isPlaying) {
-				UnityEditor.EditorApplication.delayCall += () => DestroyImmediate(obj);
-			}
+			// if (!Application.isPlaying) {
+			// 	UnityEditor.EditorApplication.delayCall += () => DestroyImmediate(obj);
+			// }
 
 			return newInstance;
 		}
