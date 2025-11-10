@@ -801,9 +801,8 @@ MonoBehaviour:
   - {r: 1, g: 0, b: 0.021577835, a: 1}
   - {r: 1, g: 0, b: 0.98475456, a: 1}
   - {r: 0.39488173, g: 0, b: 1, a: 1}
-  rewindTime:
-    Min: 0.01
-    Max: 0.001
+  rewindTimeMin: 0.01
+  rewindTimeMax: 0.001
   rewindTimeCurve:
     serializedVersion: 2
     m_Curve:

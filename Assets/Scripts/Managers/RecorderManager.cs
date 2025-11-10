@@ -23,10 +23,15 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		private List<Color> replayColors;
 
 		[Space]
-		
+
 		[ConfigGroup, InlineProperty, SerializeField]
 		[Tooltip("The amoutn of time between each frame while rewinding.\nThe value is lerped between the min and max, where max will be the value at the very last frame")]
 		private MinMax<float> rewindTime;
+		// [ConfigGroup, SerializeField]
+		// private float rewindTimeMin;
+		// [ConfigGroup, SerializeField]
+		// private float rewindTimeMax;
+
 		[ConfigGroup, SerializeField]
 		private AnimationCurve rewindTimeCurve;
 
@@ -99,6 +104,7 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		public void DoRewind() {
 			ReferenceManager.Instance.GameState = ReferenceManager.EGameState.Rewinding;
 
+			//?? Use object pool instead maybe?
 			GameObject newReplayer = Instantiate(
 				original: ReferenceManager.Instance.PlayerRecordingPrefab,
 				position: this.Current.Positions[this.Current.Positions.Count - 1],
