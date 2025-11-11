@@ -1,8 +1,10 @@
 using CTNOriginals.PlatformReplayer.Player;
+using CTNOriginals.PlatformReplayer.UI;
 using CTNOriginals.PlatformReplayer.Utilities;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace CTNOriginals.PlatformReplayer.Managers {
 	public class ReferenceManager : Singleton<ReferenceManager> {
@@ -13,9 +15,12 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 			Finished,
 		}
 
-		public bool IsWebBuild;
+		[FoldoutGroup("State")]
 		[SerializeField] private bool testWebBuild;
+		[FoldoutGroup("State")]
+		[ReadOnly] public bool IsWebBuild;
 
+		[FoldoutGroup("State")]
 		public EGameState GameState = EGameState.Initializing;
 
 		[FoldoutGroup("Player")]
@@ -27,11 +32,17 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		[FoldoutGroup("Player")]
 		public Vector2 PlayerStartPosition;
 
-		public TMP_Text TimerText;
-
+		[FoldoutGroup("Audio")]
 		public AudioSource AudioSource;
+		[FoldoutGroup("Audio")]
 		public AudioClip MusicClip;
+		[FoldoutGroup("Audio")]
 		public AudioClip MusicClipReverse;
+
+		public TMP_Text TimerText;
+		[Space]
+		public ScrollRect DebugPanel;
+		public GameObject DebugLinePrefab;
 
 		protected override void Awake() {
 			base.Awake();
