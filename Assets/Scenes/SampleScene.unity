@@ -744,7 +744,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &803430464
 RectTransform:
   m_ObjectHideFlags: 0
@@ -999,8 +999,8 @@ MonoBehaviour:
   - {r: 1, g: 0, b: 0.98475456, a: 1}
   - {r: 0.39488173, g: 0, b: 1, a: 1}
   rewindTime:
-    Min: 0.02
-    Max: 0.001
+    Min: 0.01
+    Max: 0.0001
   rewindTimeCurve:
     serializedVersion: 2
     m_Curve:
@@ -1068,6 +1068,9 @@ MonoBehaviour:
   D_steps: 0.7
   D_prog: 0.7
   D_pitch: 0.23816772
+  D_progress: 0
+  D_progressCurve: 0
+  D_waitTime: 0
   Recordings: []
   Replayers: []
   State: 0
@@ -1094,7 +1097,7 @@ MonoBehaviour:
   MusicClip: {fileID: 8300000, guid: 0538bcb833f81dc42b39e747f9fbc609, type: 3}
   MusicClipReverse: {fileID: 8300000, guid: 53bc2f2124396b84794635f34c990e35, type: 3}
   TimerText: {fileID: 542474624}
-  DebugPanel: {fileID: 0}
+  DebugPanel: {fileID: 766029987}
   DebugLinePrefab: {fileID: 2330156597568402816, guid: 3090dc4c8029d2047826fbad05e7444f, type: 3}
 --- !u!4 &1041279695
 Transform:

@@ -47,6 +47,10 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		}
 
 		public void RegisterField(object obj, string fieldName) {
+			if (!ReferenceManager.Instance.DebugPanel.gameObject.activeInHierarchy) {
+				return;
+			}
+
 			CFieldRef newRef = new CFieldRef(obj, fieldName);
 			
 			GameObject debugLineObj = Instantiate(ReferenceManager.Instance.DebugLinePrefab, ReferenceManager.Instance.DebugPanel.content);

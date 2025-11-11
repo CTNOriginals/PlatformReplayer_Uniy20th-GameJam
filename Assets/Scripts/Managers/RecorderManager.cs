@@ -49,12 +49,15 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		[ConfigGroup, Range(0, -3), SerializeField]
 		private float audioMaxReversePitch;
 
-		[Range(0, 100)] public int D_index;
-		[Range(-1, 1)] public int D_dir;
-		[ReadOnly] public float D_timeSteps;
-		[ReadOnly] public float D_steps;
-		[ReadOnly] public float D_prog;
-		[ReadOnly] public float D_pitch;
+		[FoldoutGroup("Debug"), Range(0, 100), SerializeField] private int D_index;
+		[FoldoutGroup("Debug"), Range(-1, 1), SerializeField] private int D_dir;
+		[FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_timeSteps;
+		[FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_steps;
+		[FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_prog;
+		[FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_pitch;
+		[FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_progress;
+		[FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_progressCurve;
+		[FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_waitTime;
 
 		[RuntimeGroup]
 		public List<CPlayerRecording> Recordings = new List<CPlayerRecording>();
@@ -166,16 +169,16 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 					replayer.DoMove();
 				}
 
-				float progress = 1 - ((float)i / this.Current.Positions.Count);
-				float progressCurve = rewindTimeCurve.Evaluate(progress);
-				float waitTime = Mathf.Lerp(rewindTime.Min, rewindTime.Max, progressCurve);
+				D_progress = 1 - ((float)i / this.Current.Positions.Count);
+				D_progressCurve = rewindTimeCurve.Evaluate(D_progress);
+				D_waitTime = Mathf.Lerp(rewindTime.Min, rewindTime.Max, D_progressCurve);
 
-				TimeManager.Instance.SetTimerPercentage(progress);
+				TimeManager.Instance.SetTimerPercentage(D_progress);
 
-				float pitch = Mathf.Lerp(D_pitch, audioMaxReversePitch, progressCurve);
+				float pitch = Mathf.Lerp(D_pitch, audioMaxReversePitch, D_progressCurve);
 				this.audioSource.pitch = (ReferenceManager.Instance.IsWebBuild) ? Mathf.Clamp01(pitch) : pitch;
 
-				yield return new WaitForSeconds(waitTime);
+				yield return new WaitForSeconds(D_waitTime);
 			}
 
 			yield return StartCoroutine(this.ReverseAudio());
