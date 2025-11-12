@@ -15,13 +15,13 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		[RuntimeGroup]
 		public int TimeLeft;
 
-		[FoldoutGroup("Debug"), SerializeField]
+		[FoldoutGroup("Debug"), PropertyRange(-1, "@MaxTime"), SerializeField]
 		private int D_current;
-		[FoldoutGroup("Debug"), SerializeField]
-		private int D_elapsed;
-		[FoldoutGroup("Debug"), Range(0,1), SerializeField] 
+		[FoldoutGroup("Debug"), Range(0,1), SerializeField]
 		private float D_percentage;
-		[FoldoutGroup("Debug"), ReadOnly, SerializeField]
+		[FoldoutGroup("Debug"), PropertyRange(0, "@MaxTime + 1"), ReadOnly, SerializeField]
+		private int D_elapsed;
+		[FoldoutGroup("Debug"), PropertyRange(-1, "@MaxTime"), ReadOnly, SerializeField]
 		private float D_time;
 
 		TMP_Text timerText => ReferenceManager.Instance.TimerText;
@@ -36,9 +36,10 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 				return;
 			}
 
-			int currentTime = this.MaxTime - (int)(Time.time - this.TimeStart);
+			float timeElapsed = Time.time - this.TimeStart;
+			int currentTime = this.MaxTime - 1 - (int)timeElapsed;
 
-			if (currentTime != TimeLeft) {
+			if (currentTime != this.TimeLeft) {
 				this.TimeLeft = currentTime;
 
 				if (this.TimeLeft < 0) {
@@ -52,8 +53,8 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 
 		public void ResetTimer() {
 			this.TimeStart = Time.time;
-			this.TimeLeft = this.MaxTime;
-			this.timerText.text = this.GetTimerText(this.TimeLeft);
+			this.TimeLeft = this.MaxTime - 1;
+			this.timerText.text = this.GetTimerText(this.TimeLeft+1);
 		}
 		
 		public void SetTimerPercentage(float percentage) {
