@@ -40,18 +40,10 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		}
 
 		private void Update() {
-			if (gameState != ReferenceManager.EGameState.Playing) {
-				return;
+			switch (gameState) {
+				case ReferenceManager.EGameState.Playing: this.WhilePlaying(); break;
+				case ReferenceManager.EGameState.Rewinding: this.WhileRewinding(); break;
 			}
-
-			this.WhilePlaying();
-		}
-		private void FixedUpdate() {
-			if (gameState != ReferenceManager.EGameState.Rewinding) {
-				return;
-			}
-
-			this.WhileRewinding();
 		}
 
 		private void WhilePlaying() {
@@ -60,7 +52,7 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 			}
 		}
 
-		[FoldoutGroup("Debug"), Range(0, 1000), SerializeField]
+		[FoldoutGroup("Debug"), Range(0, 1100), SerializeField]
 		private int totalFrames;
 
 		[FoldoutGroup("Debug"), PropertyRange(0, "@Mathf.Max(totalFrames, currentFrame)"), SerializeField]
