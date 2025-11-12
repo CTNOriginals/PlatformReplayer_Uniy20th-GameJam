@@ -26,8 +26,16 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		private float progress;
 		[FoldoutGroup("Debug"), ReadOnly, Range(0, 1), SerializeField] 
 		private float progressCurve;
-		[FoldoutGroup("Debug"), ReadOnly, PropertyRange("@rewindTimeMult.Min", "@rewindTimeMult.Max")] 
+		[FoldoutGroup("Debug"), ReadOnly, PropertyRange("@rewindTimeMult.Min", "@rewindTimeMult.Max")]
 		public float TimeScale;
+
+		[FoldoutGroup("Debug"), ReadOnly, Range(0, 1), SerializeField]
+		//? The remainder of the float that was added to currentFrame,
+		//? so if timescale was 1.5f, the remainder would be 0.5f
+		//? and the next frame this would be used again by doing:
+		//> currentFrame += floor(timescale + remainder);
+		//> remainder = (timescale + remainder) % 1
+		private float remainder;
 
 		RecorderManager recorder => RecorderManager.Instance;
 		PlayerController player => ReferenceManager.Instance.PlayerController;
@@ -35,18 +43,21 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 
 		private void Update() {
 			switch (gameState) {
-				case ReferenceManager.EGameState.Playing: this.WhilePlaying(); break;
+				case ReferenceManager.EGameState.Playing: 
+					if (Input.GetKeyDown(KeyCode.R)) {
+						this.DoRewind();
+					}
+					break;
+				case ReferenceManager.EGameState.Rewinding: 
+					if (Input.GetKeyDown(KeyCode.R)) {
+						this.EndRewind();
+					}
+					break;
 			}
 		}
 		private void FixedUpdate() {
 			switch (gameState) {
 				case ReferenceManager.EGameState.Rewinding: this.WhileRewinding(); break;
-			}
-		}
-
-		private void WhilePlaying() {
-			if (Input.GetKeyDown(KeyCode.R)) {
-				this.DoRewind();
 			}
 		}
 		
@@ -70,8 +81,8 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 			this.TimeScale = Mathf.Lerp(this.rewindTimeMult.Min, this.rewindTimeMult.Max, this.progressCurve);
 		}
 
-		private float remainder;
 		
+
 		private void WhileRewinding() {
 			this.CalculateState();
 
@@ -84,12 +95,16 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 			recorder.SetAllReplayerPositionsByIndex(posIndex);
 
 			TimeManager.Instance.SetTimerPercentage(progress);
-			
+
 			if (this.currentFrame >= this.totalFrames) {
-				player.gameObject.SetActive(true);
-				recorder.Replay();
-				AudioManager.Instance.ReverseMusic();
+				this.EndRewind();
 			}
+		}
+		
+		private void EndRewind() {
+			player.gameObject.SetActive(true);
+			recorder.Replay();
+			AudioManager.Instance.ReverseMusic();
 		}
 
 		// private float GetPitch(int step, int dir) {
