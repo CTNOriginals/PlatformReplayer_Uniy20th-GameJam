@@ -968,6 +968,7 @@ GameObject:
   - component: {fileID: 1041279693}
   - component: {fileID: 1041279696}
   - component: {fileID: 1041279697}
+  - component: {fileID: 1041279698}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -998,79 +999,6 @@ MonoBehaviour:
   - {r: 1, g: 0, b: 0.021577835, a: 1}
   - {r: 1, g: 0, b: 0.98475456, a: 1}
   - {r: 0.39488173, g: 0, b: 1, a: 1}
-  rewindTime:
-    Min: 0.01
-    Max: 0.001
-  rewindTimeCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 2
-      outSlope: 2
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  audioReverseCurve:
-    Curve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: -5.7507367
-        outSlope: -5.7507367
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0.09133315
-      - serializedVersion: 3
-        time: 0.5
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: -1
-        inSlope: -2.3715048
-        outSlope: 0
-        tangentMode: 1
-        weightedMode: 0
-        inWeight: 0.13008964
-        outWeight: 0.33333334
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    TimeFactor: 1
-  audioReverseTimeStep: 0.01
-  audioMaxReversePitch: -1.5
-  D_index: 70
-  D_dir: -1
-  D_timeSteps: 0
-  D_steps: 0.7
-  D_prog: 0.7
-  D_pitch: 0.23816772
-  D_progress: 0
-  D_progressCurve: 0
-  D_waitTime: 0
   Recordings: []
   Replayers: []
   State: 0
@@ -1129,10 +1057,10 @@ MonoBehaviour:
   MaxTime: 20
   TimeStart: 0
   TimeLeft: 0
-  D_current: 25
-  D_elapsed: -5
+  D_current: 5
+  D_elapsed: 15
   D_percentage: 0
-  D_time: 25
+  D_time: 5
 --- !u!114 &1041279697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1145,6 +1073,87 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c6af18be4b63454c98f3062d9a742f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1041279698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1041279692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c52872b54e47c44988838c16dfd718b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rewindTimeMult:
+    Min: 2
+    Max: 5
+  rewindTimeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  audioReverseCurve:
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -4.9544625
+        outSlope: -4.9544625
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.09707771
+      - serializedVersion: 3
+        time: 0.5
+        value: 0
+        inSlope: -0.015389907
+        outSlope: -0.015389907
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.18711114
+      - serializedVersion: 3
+        time: 1
+        value: -1
+        inSlope: -6.299325
+        outSlope: -6.299325
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.052570343
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    TimeFactor: 1
+  audioReverseTimeStep: 0.01
+  audioMaxReversePitch: -1.5
+  totalFrames: 500
+  currentFrame: 164
+  progress: 0.328
+  progressCurve: 0.548416
+  timeScale: 3.645248
 --- !u!4 &1089906888 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1715306380986389943, guid: 7afdce441e6e7ed4fac3d7ce6e7cb807, type: 3}

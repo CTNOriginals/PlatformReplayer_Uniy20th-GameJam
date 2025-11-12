@@ -42,6 +42,8 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 			ReferenceManager.Instance.GameState = ReferenceManager.EGameState.Playing;
 		}
 
+		//? This needs to be FixedUpdate to ensure that
+		//? every part of a recording is timed exactly on the same frame with every other recording
 		private void FixedUpdate() {
 			if (this.gameState != ReferenceManager.EGameState.Playing) {
 				return;
@@ -77,10 +79,6 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		}
 
 		public void Replay() {
-			foreach (Replayer rep in this.Replayers) {
-				rep.StartReplayer();
-			}
-
 			Vector2 startPos = ReferenceManager.Instance.PlayerStartPosition;
 			this.player.transform.position = new Vector2(
 				startPos.x
@@ -91,15 +89,25 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 				* (this.Recordings.Count - ((int)(this.Recordings.Count / this.replayColors.Count) * this.replayColors.Count))
 			);
 
-			this.NewRecording();
+			foreach (Replayer rep in this.Replayers) {
+				rep.StartReplayer();
+			}
 
-			this.player.gameObject.SetActive(true);
+			this.NewRecording();
 
 			TimeManager.Instance.ResetTimer();
 			ReferenceManager.Instance.GameState = ReferenceManager.EGameState.Playing;
 		}
 		
-		
+		public void SetAllReplayerPositionsByIndex(int index) {
+			foreach (Replayer replayer in this.Replayers) {
+				if (index >= replayer.Recording.Positions.Count) {
+					continue;
+				}
+				
+				replayer.transform.position = replayer.Recording.Positions[index];
+			}
+		}
 	}
 	
 }
