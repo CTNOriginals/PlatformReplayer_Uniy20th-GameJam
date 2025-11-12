@@ -1,4 +1,6 @@
 using CTNOriginals.PlatformReplayer.Attributes.Composite;
+using CTNOriginals.PlatformReplayer.Components;
+using CTNOriginals.PlatformReplayer.Constants;
 using CTNOriginals.PlatformReplayer.Extensions;
 using CTNOriginals.PlatformReplayer.Managers;
 using CTNOriginals.PlatformReplayer.Utilities;
@@ -120,16 +122,21 @@ namespace CTNOriginals.PlatformReplayer.Player {
 		}
 
 		private void OnCollisionEnter2D(Collision2D other) {
+			TagComponent tag;
+			if (!other.transform.TryGetComponent<TagComponent>(out tag)) {
+				return;
+			}
+
 			Vector2 normal = other.GetContact(0).normal;
 			
-			switch (other.transform.tag) {
-				case "Ground": 
+			switch (tag.Tag) {
+				case RuntimeConstants.Tag.Ground: 
 					if (normal == Vector2.up) {
 						this._isGrounded = true;
 						this._ground = other.transform;
 					}
 					break;
-				case "Wall":
+				case RuntimeConstants.Tag.Wall:
 					if (normal == Vector2.right) {
 						this._wallLeft = other.transform;
 					} else if (normal == Vector2.left) {
@@ -140,14 +147,19 @@ namespace CTNOriginals.PlatformReplayer.Player {
 		}
 		
 		private void OnCollisionExit2D(Collision2D other) {
-			switch (other.transform.tag) {
-				case "Ground":
+			TagComponent tag;
+			if (!other.transform.TryGetComponent<TagComponent>(out tag)) {
+				return;
+			}
+
+			switch (tag.Tag) {
+				case RuntimeConstants.Tag.Ground: 
 					if (other.transform == this._ground) {
 						this._isGrounded = false;
 						this._ground = null;
 					}
 					break;
-				case "Wall":
+				case RuntimeConstants.Tag.Wall:
 					if (other.transform == _wallLeft) {
 						_wallLeft = null;
 					} else if (other.transform == _wallRight) {

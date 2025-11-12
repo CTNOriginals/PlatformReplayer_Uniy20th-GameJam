@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6956859256369126713}
   - component: {fileID: 5687631593467794287}
+  - component: {fileID: 5727987986431400690}
   m_Layer: 7
   m_Name: Ground
   m_TagString: Ground
@@ -78,6 +79,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 0.01}
   m_EdgeRadius: 0
+--- !u!114 &5727987986431400690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2581312403874485928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cca1e35e40413ce41a3932bb74b5aedd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Tag: 2
 --- !u!1 &8540769849651773815
 GameObject:
   m_ObjectHideFlags: 0
@@ -177,6 +191,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1338257397186936725}
   - component: {fileID: 3510036440121993691}
+  - component: {fileID: 2129742595628515088}
   m_Layer: 8
   m_Name: Wall
   m_TagString: Wall
@@ -245,3 +260,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 0.99}
   m_EdgeRadius: 0
+--- !u!114 &2129742595628515088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8686387989652199719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cca1e35e40413ce41a3932bb74b5aedd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Tag: 3
