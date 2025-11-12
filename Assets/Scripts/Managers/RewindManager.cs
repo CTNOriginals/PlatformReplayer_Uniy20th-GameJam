@@ -12,47 +12,7 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		[ConfigGroup, SerializeField]
 		private AnimationCurve rewindTimeCurve;
 
-		[Space]
-		[ConfigGroup, InlineProperty, SerializeField]
-		[Tooltip("The time factor will be halved and the curve will be evaluated twice, one for down, the next for reverse up into negative pitch.")]
-		private SCurveTime audioReverseCurve;
-		[ConfigGroup, Range(0, 0.5f), SerializeField]
-		[Tooltip("This will dictate how detauled the audio reverse is.\nif this value is 0.1f and the time factor of the curve 1.0f, the pitch will be adjusted 10 times.\nIn other words, this value is how many seconds each step takes.")]
-		private float audioReverseTimeStep;
-		[ConfigGroup, Range(0, -3), SerializeField]
-		private float audioMaxReversePitch;
-
-		// [FoldoutGroup("Debug"), Range(0, 100), SerializeField] private int D_index;
-		// [FoldoutGroup("Debug"), Range(-1, 1), SerializeField] private int D_dir;
-		// [FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_timeSteps;
-		// [FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_steps;
-		// [FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_prog;
-		// [FoldoutGroup("Debug"), ReadOnly, SerializeField] private float D_pitch;
-		// [FoldoutGroup("Debug"), ReadOnly, SerializeField] private float progress;
-		// [FoldoutGroup("Debug"), ReadOnly, SerializeField] private float progressCurve;
-
-		RecorderManager recorder => RecorderManager.Instance;
-		PlayerController player => ReferenceManager.Instance.PlayerController;
-		ReferenceManager.EGameState gameState => ReferenceManager.Instance.GameState;
-
-		private void Start() {
-			this.audioMaxReversePitch = (ReferenceManager.Instance.IsWebBuild) ? Mathf.Abs(this.audioMaxReversePitch) : this.audioMaxReversePitch;
-		}
-
-		private void Update() {
-			switch (gameState) {
-				case ReferenceManager.EGameState.Playing: this.WhilePlaying(); break;
-				case ReferenceManager.EGameState.Rewinding: this.WhileRewinding(); break;
-			}
-		}
-
-		private void WhilePlaying() {
-			if (Input.GetKeyDown(KeyCode.R)) {
-				this.DoRewind();
-			}
-		}
-
-		[FoldoutGroup("Debug"), Range(0, 1100), SerializeField]
+		[FoldoutGroup("Debug"), Range(0, 2000), SerializeField]
 		private int totalFrames;
 
 		[FoldoutGroup("Debug"), PropertyRange(0, "@Mathf.Max(totalFrames, currentFrame)"), SerializeField]
@@ -62,9 +22,33 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		private int currentFrame;
 		
 		[Space]
-		[FoldoutGroup("Debug"), ReadOnly, Range(0, 1), SerializeField] private float progress;
-		[FoldoutGroup("Debug"), ReadOnly, Range(0, 1), SerializeField] private float progressCurve;
-		[FoldoutGroup("Debug"), ReadOnly, PropertyRange("@rewindTimeMult.Min", "@rewindTimeMult.Max"), SerializeField] private float timeScale;
+		[FoldoutGroup("Debug"), ReadOnly, Range(0, 1), SerializeField] 
+		private float progress;
+		[FoldoutGroup("Debug"), ReadOnly, Range(0, 1), SerializeField] 
+		private float progressCurve;
+		[FoldoutGroup("Debug"), ReadOnly, PropertyRange("@rewindTimeMult.Min", "@rewindTimeMult.Max")] 
+		public float TimeScale;
+
+		RecorderManager recorder => RecorderManager.Instance;
+		PlayerController player => ReferenceManager.Instance.PlayerController;
+		ReferenceManager.EGameState gameState => ReferenceManager.Instance.GameState;
+
+		private void Update() {
+			switch (gameState) {
+				case ReferenceManager.EGameState.Playing: this.WhilePlaying(); break;
+			}
+		}
+		private void FixedUpdate() {
+			switch (gameState) {
+				case ReferenceManager.EGameState.Rewinding: this.WhileRewinding(); break;
+			}
+		}
+
+		private void WhilePlaying() {
+			if (Input.GetKeyDown(KeyCode.R)) {
+				this.DoRewind();
+			}
+		}
 		
 		public void DoRewind() {
 			ReferenceManager.Instance.GameState = ReferenceManager.EGameState.Rewinding;
@@ -74,20 +58,26 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 
 			this.totalFrames = recorder.Current.Positions.Count;
 			this.currentFrame = 0;
-			this.timeScale = this.rewindTimeMult.Min;
+			this.TimeScale = this.rewindTimeMult.Min;
+
+			AudioManager.Instance.ReverseMusic();
 		}
 
 		private void CalculateState() {
-			//* current / (total / 100) / 100
-			this.progress = currentFrame / (this.totalFrames * 0.01f) * 0.01f;
+			//* current / total
+			this.progress = (float)this.currentFrame / this.totalFrames;
 			this.progressCurve = this.rewindTimeCurve.Evaluate(this.progress);
-			this.timeScale = Mathf.Lerp(this.rewindTimeMult.Min, this.rewindTimeMult.Max, this.progressCurve);
+			this.TimeScale = Mathf.Lerp(this.rewindTimeMult.Min, this.rewindTimeMult.Max, this.progressCurve);
 		}
+
+		private float remainder;
 		
 		private void WhileRewinding() {
 			this.CalculateState();
 
-			this.currentFrame += (int)this.timeScale;
+			this.currentFrame += (int)(this.TimeScale + this.remainder);
+			this.remainder = (this.TimeScale + this.remainder) % 1;
+
 			//? Invert current frame to account for time going backwards
 			int posIndex = this.totalFrames - Mathf.Clamp(this.currentFrame, 0, this.totalFrames);
 
@@ -98,6 +88,7 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 			if (this.currentFrame >= this.totalFrames) {
 				player.gameObject.SetActive(true);
 				recorder.Replay();
+				AudioManager.Instance.ReverseMusic();
 			}
 		}
 
