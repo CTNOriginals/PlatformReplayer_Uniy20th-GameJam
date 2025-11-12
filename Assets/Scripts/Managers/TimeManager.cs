@@ -42,7 +42,7 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 				this.TimeLeft = currentTime;
 
 				if (this.TimeLeft < 0) {
-					RecorderManager.Instance.DoRewind();
+					RewindManager.Instance.DoRewind();
 					return;
 				}
 				
