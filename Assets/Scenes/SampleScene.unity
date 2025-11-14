@@ -1055,13 +1055,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7ab49d153f115644bab3879dd717c4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MaxTime: 39
+  MaxTime: 20
   TimeStart: 0
   TimeLeft: 0
   D_current: 0
   D_percentage: 0.4
-  D_elapsed: 39
-  D_time: 15.6
+  D_elapsed: 20
+  D_time: 8
 --- !u!114 &1041279697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1086,7 +1086,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c52872b54e47c44988838c16dfd718b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rewindTimeMult:
+  RewindTimeMult:
     Min: 2
     Max: 5
   rewindTimeCurve:
@@ -1115,9 +1115,10 @@ MonoBehaviour:
     m_RotationOrder: 4
   totalFrames: 398
   currentFrame: 259
-  progress: 0.6507538
-  progressCurve: 0.87802714
+  Progress: 0.6507538
+  ProgressCurve: 0.87802714
   TimeScale: 4.6340814
+  remainder: 0
 --- !u!114 &1041279699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1130,7 +1131,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d263ff3bb961224499d5a1b340fc925, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeScalePitchMult: 0.5
+  pitchCap:
+    Min: 0
+    Max: 1.5
+  basePitch: 1
+  transitionSegment: 0.1
+  D_progress: 0
+  transitionProg: 0
+  pitch: 1
 --- !u!4 &1089906888 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1715306380986389943, guid: 7afdce441e6e7ed4fac3d7ce6e7cb807, type: 3}
