@@ -1087,8 +1087,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   RewindTimeMult:
-    Min: 2
-    Max: 5
+    Min: 1
+    Max: 4
   rewindTimeCurve:
     serializedVersion: 2
     m_Curve:
@@ -1117,7 +1117,7 @@ MonoBehaviour:
   currentFrame: 259
   Progress: 0.6507538
   ProgressCurve: 0.87802714
-  TimeScale: 4.6340814
+  TimeScale: 3.6340814
   remainder: 0
 --- !u!114 &1041279699
 MonoBehaviour:
@@ -1135,10 +1135,6 @@ MonoBehaviour:
     Min: 0
     Max: 1.5
   basePitch: 1
-  transitionSegment: 0.1
-  D_progress: 0
-  transitionProg: 0
-  pitch: 1
 --- !u!4 &1089906888 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1715306380986389943, guid: 7afdce441e6e7ed4fac3d7ce6e7cb807, type: 3}
