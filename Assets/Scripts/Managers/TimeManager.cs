@@ -1,3 +1,4 @@
+using CTNOriginals.PlatformReplayer.Attributes;
 using CTNOriginals.PlatformReplayer.Attributes.Composite;
 using CTNOriginals.PlatformReplayer.Utilities;
 using Sirenix.OdinInspector;
@@ -14,6 +15,8 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		public float TimeStart;
 		[RuntimeGroup]
 		public int TimeLeft;
+		[RuntimeGroup, Range(0, 1)]
+		public float Progress;
 
 		[FoldoutGroup("Debug"), PropertyRange(-1, "@MaxTime"), SerializeField]
 		private int D_current;
@@ -39,13 +42,16 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 			float timeElapsed = Time.time - this.TimeStart;
 			int currentTime = this.MaxTime - 1 - (int)timeElapsed;
 
+			this.Progress = Mathf.Clamp01(timeElapsed / this.MaxTime);
+
+			if (this.Progress >= 1) {
+				RewindManager.Instance.DoRewind();
+				return;
+			}
+
 			if (currentTime != this.TimeLeft) {
 				this.TimeLeft = currentTime;
 
-				if (this.TimeLeft < 0) {
-					RewindManager.Instance.DoRewind();
-					return;
-				}
 				
 				this.timerText.text = this.GetTimerText(this.TimeLeft);
 			}
@@ -54,7 +60,7 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		public void ResetTimer() {
 			this.TimeStart = Time.time;
 			this.TimeLeft = this.MaxTime - 1;
-			this.timerText.text = this.GetTimerText(this.TimeLeft+1);
+			this.timerText.text = this.GetTimerText(this.TimeLeft + 1);
 		}
 		
 		public void SetTimerPercentage(float percentage) {
@@ -64,6 +70,7 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 			D_elapsed = this.MaxTime - D_current;
 			D_time = D_current + (D_elapsed * D_percentage);
 			
+			this.Progress = Mathf.Clamp01(1 - (D_time / this.MaxTime));
 			this.timerText.text = this.GetTimerText((int)Mathf.Ceil(D_time));
 		}
 
