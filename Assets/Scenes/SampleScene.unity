@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: c42cfcdc0651d804a8e3a56fd957cbaa, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: b6fa54fc8ef2d0b4498217b1932cd6a9, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -969,6 +969,7 @@ GameObject:
   - component: {fileID: 1041279696}
   - component: {fileID: 1041279698}
   - component: {fileID: 1041279699}
+  - component: {fileID: 1041279700}
   - component: {fileID: 1041279697}
   m_Layer: 0
   m_Name: Managers
@@ -1058,10 +1059,11 @@ MonoBehaviour:
   MaxTime: 20
   TimeStart: 0
   TimeLeft: 0
-  D_current: 0
+  Progress: 0
+  D_current: -1
   D_percentage: 0.4
-  D_elapsed: 20
-  D_time: 8
+  D_elapsed: 21
+  D_time: 7.4
 --- !u!114 &1041279697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1135,6 +1137,21 @@ MonoBehaviour:
     Min: 0
     Max: 1.5
   basePitch: 1
+--- !u!114 &1041279700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1041279692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41a7af73d2e1be94980d0f64d2f411af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skyRotationMult: 0.05
+  skyRotationStart: 125
+  skyRotation: 0
 --- !u!4 &1089906888 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1715306380986389943, guid: 7afdce441e6e7ed4fac3d7ce6e7cb807, type: 3}
