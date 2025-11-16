@@ -37,6 +37,8 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		//> remainder = (timescale + remainder) % 1
 		private float remainder;
 
+		public System.Action OnRewindStart;
+
 		RecorderManager recorder => RecorderManager.Instance;
 		PlayerController player => ReferenceManager.Instance.PlayerController;
 		ReferenceManager.EGameState gameState => ReferenceManager.Instance.GameState;
@@ -72,6 +74,7 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 
 			AudioManager.Instance.SwapMusicClips();
 			ReferenceManager.Instance.GameState = ReferenceManager.EGameState.Rewinding;
+			this.OnRewindStart?.Invoke();
 		}
 		
 		public float GetTimeScaleAtProgress(float prog) {

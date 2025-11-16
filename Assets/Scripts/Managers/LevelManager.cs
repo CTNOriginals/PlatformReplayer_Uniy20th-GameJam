@@ -9,16 +9,20 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 		[ConfigGroup, SerializeField]
 		private float skyRotationStart;
 
+		private float skyRotationRewindStart;
+
+		[RuntimeGroup, SerializeField]
+		private float skyRotation = 0;
+
+		ReferenceManager.EGameState _gameState => ReferenceManager.Instance.GameState;
 
 		private void Start() {
-			this.skyRotationStart = RenderSettings.skybox.GetFloat("_Rotation");
+			RenderSettings.skybox.SetFloat("_Rotation", this.skyRotationStart);
 		}
 
 		private void Update() {
-			float prog = TimeManager.Instance.Progress;
-			float rot = Mathf.Lerp(0, 360 * this.skyRotationMult, prog);
-
-			RenderSettings.skybox.SetFloat("_Rotation", rot + this.skyRotationStart);
+			this.skyRotation = Mathf.Lerp(0, 360 * this.skyRotationMult, TimeManager.Instance.Progress) + this.skyRotationStart;
+			RenderSettings.skybox.SetFloat("_Rotation", this.skyRotation);
 		}
 	}
 }
