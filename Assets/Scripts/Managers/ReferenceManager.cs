@@ -15,32 +15,21 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 			Finished,
 		}
 
-		[FoldoutGroup("State")]
-		[SerializeField] private bool testWebBuild;
-		[FoldoutGroup("State")]
-		[ReadOnly] public bool IsWebBuild;
+		private bool testWebBuild;
+		public bool IsWebBuild;
 
-		[FoldoutGroup("State")]
 		public EGameState GameState = EGameState.Initializing;
 
-		[FoldoutGroup("Player")]
 		public PlayerController PlayerController;
-		[FoldoutGroup("Player")]
 		public Transform ReplayerHolder;
-		[FoldoutGroup("Player")]
 		public GameObject PlayerRecordingPrefab;
-		[FoldoutGroup("Player")]
 		public Vector2 PlayerStartPosition;
 
-		[FoldoutGroup("Audio")]
 		public AudioSource AudioSource;
-		[FoldoutGroup("Audio")]
 		public AudioClip MusicClip;
-		[FoldoutGroup("Audio")]
 		public AudioClip MusicClipReverse;
 
 		public TMP_Text TimerText;
-		[Space]
 		public ScrollRect DebugPanel;
 		public GameObject DebugLinePrefab;
 

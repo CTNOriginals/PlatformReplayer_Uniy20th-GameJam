@@ -12,9 +12,9 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 
 		public CLevelMusic Music;
 
-		[ConfigGroup, InlineProperty, SerializeField]
+		[SerializeField]
 		private MinMax<float> pitchCap;
-		[ConfigGroup, Range(0, 3), SerializeField]
+		[SerializeField]
 		private float basePitch = 1;
 
 		AudioSource _audioSource => ReferenceManager.Instance.AudioSource;

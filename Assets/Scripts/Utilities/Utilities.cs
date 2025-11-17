@@ -63,7 +63,7 @@ namespace CTNOriginals.PlatformReplayer.Utilities {
 		}
 	}
 	
-	[System.Serializable]
+	[System.Serializable, InlineProperty]
 	public struct MinMax<T> {
 		[HorizontalGroup(LabelWidth = 25)]
 		public T Min;

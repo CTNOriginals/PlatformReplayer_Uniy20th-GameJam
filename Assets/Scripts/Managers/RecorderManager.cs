@@ -14,24 +14,20 @@ namespace CTNOriginals.PlatformReplayer.Managers {
 			public List<Vector2> Positions = new List<Vector2>();
 		}
 
-		public enum EState {
-			Recording,
-			Replaying,
-		}
-
-		[ConfigGroup, SerializeField]
+		[SerializeField]
 		private List<Color> replayColors;
 
-		[Space]
-
-		[RuntimeGroup]
 		public List<CPlayerRecording> Recordings = new List<CPlayerRecording>();
-		public CPlayerRecording Current => this.Recordings[this.Recordings.Count - 1];
-		[RuntimeGroup]
-		public List<Replayer> Replayers;
+		public CPlayerRecording Current {
+			get {
+				if (this.Recordings.Count == 0) {
+					return null;
+				}
 
-		[RuntimeGroup]
-		public EState State;
+				return this.Recordings[this.Recordings.Count - 1];
+			}
+		}
+		public List<Replayer> Replayers;
 
 		PlayerController player => ReferenceManager.Instance.PlayerController;
 		ReferenceManager.EGameState gameState => ReferenceManager.Instance.GameState;
