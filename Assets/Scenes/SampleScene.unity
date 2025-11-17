@@ -991,19 +991,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   replayColors:
-  - {r: 0, g: 0.10208559, b: 1, a: 1}
-  - {r: 0, g: 0.48477888, b: 1, a: 1}
-  - {r: 0, g: 0.8622582, b: 1, a: 1}
-  - {r: 0, g: 1, b: 0.6, a: 1}
-  - {r: 0, g: 1, b: 0, a: 1}
-  - {r: 1, g: 0.97001815, b: 0, a: 1}
-  - {r: 1, g: 0.44935164, b: 0, a: 1}
-  - {r: 1, g: 0, b: 0.021577835, a: 1}
-  - {r: 1, g: 0, b: 0.98475456, a: 1}
-  - {r: 0.39488173, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.5287268, b: 0, a: 1}
+  - {r: 1, g: 0.049433887, b: 0, a: 1}
+  - {r: 1, g: 0, b: 0.4448824, a: 1}
+  - {r: 0.5870991, g: 0, b: 1, a: 1}
+  - {r: 0, g: 0.07144785, b: 1, a: 1}
+  - {r: 0, g: 0.49818897, b: 1, a: 1}
+  - {r: 0, g: 0.8881693, b: 1, a: 1}
+  - {r: 0, g: 1, b: 0.7073908, a: 1}
+  - {r: 0, g: 1, b: 0.083200455, a: 1}
+  - {r: 0.9476353, g: 1, b: 0, a: 1}
   Recordings: []
   Replayers: []
-  State: 0
 --- !u!114 &1041279694
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1016,7 +1015,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3b09be9309c85146b1187a1ffea6dac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  testWebBuild: 0
   IsWebBuild: 0
   GameState: 0
   PlayerController: {fileID: 349410380}
@@ -1060,10 +1058,6 @@ MonoBehaviour:
   TimeStart: 0
   TimeLeft: 0
   Progress: 0
-  D_current: -1
-  D_percentage: 0.4
-  D_elapsed: 21
-  D_time: 7.4
 --- !u!114 &1041279697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1115,12 +1109,11 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  totalFrames: 398
-  currentFrame: 259
-  Progress: 0.6507538
-  ProgressCurve: 0.87802714
-  TimeScale: 3.6340814
-  remainder: 0
+  TotalFrames: 100
+  CurrentFrame: 10
+  Progress: 0.1
+  ProgressCurve: 0.19
+  TimeScale: 1.5699999
 --- !u!114 &1041279699
 MonoBehaviour:
   m_ObjectHideFlags: 0
