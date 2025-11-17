@@ -1,0 +1,16 @@
+OVDF v1.0
+CTNOriginals.PlatformReplayer.Managers.ReferenceManager, Assembly-CSharp
+
+# $V47eo8ZDozoNRH192dzEAb
+Position: $root:9
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Debug"
+
+# DebugLinePrefab
+Position: $V47eo8ZDozoNRH192dzEAb:1
+
+# DebugPanel
+Position: $V47eo8ZDozoNRH192dzEAb:0
+
+# TimerText
+Position: $root:10

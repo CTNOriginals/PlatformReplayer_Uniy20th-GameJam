@@ -1,0 +1,16 @@
+OVDF v1.0
+CTNOriginals.PlatformReplayer.Managers.RewindManager, Assembly-CSharp
+
+# rewindTimeCurve
+Visibility: Shown
++ [Sirenix.OdinInspector.DrawWithUnityAttribute]
+	PreferImGUI = True
+
+# totalFrames
+Visibility: Shown
+
+# currentFrame
+Visibility: Shown
+
+# remainder
+Visibility: Shown

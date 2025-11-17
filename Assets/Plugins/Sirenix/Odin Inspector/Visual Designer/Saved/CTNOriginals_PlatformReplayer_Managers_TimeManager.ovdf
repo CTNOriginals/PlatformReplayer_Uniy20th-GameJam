@@ -1,0 +1,62 @@
+OVDF v1.0
+CTNOriginals.PlatformReplayer.Managers.TimeManager, Assembly-CSharp
+
+# $self
++ [Sirenix.OdinInspector.HideInInlineEditorsAttribute]
+
+# $Y4Cna45JfzUX6Pu6KcDyBz
+Position: $root:2
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Runtime"
+	VisibleIf = ""
+	HideWhenChildrenAreInvisible = False
+
+# $UBckYTJoZtn1NP56hnSZfG
+Position: $root:17
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Debug"
+	HideWhenChildrenAreInvisible = False
+	AnimateVisibility = False
+
+# D_current
+Position: $UBckYTJoZtn1NP56hnSZfG:0
+Visibility: Shown
++ [Sirenix.OdinInspector.PropertyRangeAttribute]
+	Min = -1
+	MinGetter = ""
+	MaxGetter = "@MaxTime"
+
+# D_percentage
+Position: $UBckYTJoZtn1NP56hnSZfG:1
+Visibility: Shown
++ [Sirenix.OdinInspector.PropertyRangeAttribute]
+	Max = 1
+
+# D_elapsed
+Position: $UBckYTJoZtn1NP56hnSZfG:2
+Visibility: Shown
++ [Sirenix.OdinInspector.PropertyRangeAttribute]
+	Min = 0
+	MinGetter = ""
+	MaxGetter = "@MaxTime + 1"
+
+# D_time
+Position: $UBckYTJoZtn1NP56hnSZfG:3
+Visibility: Shown
++ [Sirenix.OdinInspector.PropertyRangeAttribute]
+	Min = -1
+	MaxGetter = "@MaxTime"
+
+# timerText
+Visibility: Hidden
+
+# TimeStart
+Position: $Y4Cna45JfzUX6Pu6KcDyBz:0
+
+# TimeLeft
+Position: $Y4Cna45JfzUX6Pu6KcDyBz:1
+
+# Progress
+Position: $Y4Cna45JfzUX6Pu6KcDyBz:2
++ [Sirenix.OdinInspector.PropertyRangeAttribute]
+	Max = 1

@@ -1,0 +1,17 @@
+OVDF v1.0
+CTNOriginals.PlatformReplayer.Managers.RecorderManager, Assembly-CSharp
+
+# $Qj8EELw7mEa8CRNX3dJpw
+Position: $root
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Runtime"
+	VisibleIf = "@UnityEngine.Application.isPlaying"
+
+# replayColors
+Visibility: Shown
+
+# Replayers
+Position: $Qj8EELw7mEa8CRNX3dJpw:1
+
+# Recordings
+Position: $Qj8EELw7mEa8CRNX3dJpw:0

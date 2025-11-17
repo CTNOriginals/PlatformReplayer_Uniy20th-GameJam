@@ -1,0 +1,11 @@
+OVDF v1.0
+CTNOriginals.PlatformReplayer.Managers.AudioManager, Assembly-CSharp
+
+# Music
+Visibility: Hidden
+
+# pitchCap
+Visibility: Shown
+
+# basePitch
+Visibility: Shown
